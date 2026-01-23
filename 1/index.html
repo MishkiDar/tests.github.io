@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадьба Светланы и Игоря | 10 июля 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fefefe;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #5d4037;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section - Исправленная */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            /* Убраны лишние отступы и добавлено центрирование */
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            padding: 0 10px;
+        }
+        
+        .date {
+            font-size: 2.2rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            margin-top: 20px;
+        }
+        
+        /* Couple Section */
+        .couple-section {
+            padding: 100px 0;
+            background-color: #fff;
+            text-align: center;
+        }
+        
+        .couple-section h2 {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .couple-section h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #e8c4b8;
+        }
+        
+        .couple-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 60px;
+            margin-top: 40px;
+        }
+        
+        .couple-person {
+            width: 300px;
+        }
+        
+        .couple-person img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 10px solid #f8f3f0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .couple-person h3 {
+            margin: 25px 0 10px;
+            font-size: 2rem;
+        }
+        
+        .couple-person p {
+            color: #777;
+            font-size: 1.1rem;
+        }
+        
+        /* Details Section */
+        .details {
+            padding: 100px 0;
+            background-color: #f9f5f2;
+        }
+        
+        .details-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 60px;
+        }
+        
+        .detail-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .detail-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .detail-content {
+            padding: 30px;
+        }
+        
+        .detail-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #5d4037;
+        }
+        
+        .detail-content p {
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .detail-content i {
+            color: #e8c4b8;
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        /* Countdown */
+        .countdown {
+            padding: 80px 0;
+            background-color: #fff;
+            text-align: center;
+        }
+        
+        .countdown h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background-color: #f9f5f2;
+            padding: 25px;
+            border-radius: 15px;
+            min-width: 120px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #5d4037;
+            display: block;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 1.2rem;
+            color: #777;
+            margin-top: 10px;
+        }
+        
+        /* RSVP Section */
+        .rsvp {
+            padding: 100px 0;
+            background-color: #f9f5f2;
+            text-align: center;
+        }
+        
+        .rsvp h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+        
+        .rsvp p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #666;
+        }
+        
+        .rsvp-btn {
+            display: inline-block;
+            background-color: #e8c4b8;
+            color: #5d4037;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(232, 196, 184, 0.4);
+        }
+        
+        .rsvp-btn:hover {
+            background-color: #d8b4a8;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(232, 196, 184, 0.6);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #5d4037;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .footer-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .heart {
+            color: #e8c4b8;
+            margin: 0 5px;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+                padding: 0 15px;
+            }
+            
+            .date {
+                font-size: 1.5rem;
+                padding: 12px 25px;
+            }
+            
+            .couple-section h2,
+            .rsvp h2 {
+                font-size: 2.5rem;
+            }
+            
+            .details-container {
+                gap: 30px;
+            }
+            
+            .countdown-container {
+                gap: 15px;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+                padding: 20px 15px;
+            }
+            
+            .countdown-number {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Светлана и Игорь</h1>
+            <p>С радостью приглашаем вас разделить с нами самый важный день в нашей жизни — день нашей свадьбы!</p>
+            <div class="date">10 июля 2026 года</div>
+        </div>
+    </section>
+
+    <!-- Couple Section -->
+    <section class="couple-section">
+        <div class="container">
+            <h2>Будущие молодожены</h2>
+            <div class="couple-container">
+                <div class="couple-person">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Светлана">
+                    <h3>Светлана</h3>
+                    <p>Самая красивая невеста на свете</p>
+                </div>
+                <div class="couple-person">
+                    <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Игорь">
+                    <h3>Игорь</h3>
+                    <p>Самый счастливый жених в мире</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details Section -->
+    <section class="details">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 3rem; margin-bottom: 60px;">Детали мероприятия</h2>
+            <div class="details-container">
+                <div class="detail-card">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="Церемония">
+                    <div class="detail-content">
+                        <h3>Церемония</h3>
+                        <p><i class="fas fa-clock"></i> Начало в 15:00</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Дворец бракосочетания №1</p>
+                        <p><i class="fas fa-map-pin"></i> г. Москва, ул. Новый Арбат, 15</p>
+                        <p>Будем ждать вас к 14:30 для оформления гостей</p>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Банкет">
+                    <div class="detail-content">
+                        <h3>Банкет</h3>
+                        <p><i class="fas fa-clock"></i> Начало в 17:00</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Ресторан "Белые ночи"</p>
+                        <p><i class="fas fa-map-pin"></i> г. Москва, ул. Тверская, 25</p>
+                        <p>После церемонии организуем трансфер до ресторана</p>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Дресс-код">
+                    <div class="detail-content">
+                        <h3>Дресс-код</h3>
+                        <p><i class="fas fa-tshirt"></i> Для мужчин: костюм или рубашка с брюками</p>
+                        <p><i class="fas fa-female"></i> Для женщин: вечернее платье или костюм</p>
+                        <p><i class="fas fa-palette"></i> Цветовая палитра: пастельные тона</p>
+                        <p>Просим избегать черного и белого цветов</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown">
+        <div class="container">
+            <h2>До свадьбы осталось</h2>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <span id="days" class="countdown-number">0</span>
+                    <span class="countdown-label">дней</span>
+                </div>
+                <div class="countdown-item">
+                    <span id="hours" class="countdown-number">0</span>
+                    <span class="countdown-label">часов</span>
+                </div>
+                <div class="countdown-item">
+                    <span id="minutes" class="countdown-number">0</span>
+                    <span class="countdown-label">минут</span>
+                </div>
+                <div class="countdown-item">
+                    <span id="seconds" class="countdown-number">0</span>
+                    <span class="countdown-label">секунд</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section class="rsvp">
+        <div class="container">
+            <h2>Подтвердите присутствие</h2>
+            <p>Пожалуйста, дайте нам знать, сможете ли вы присоединиться к нашему празднику. Подтверждение нужно отправить до 1 июня 2026 года.</p>
+            <a href="mailto:svetlana-igor-wedding@example.com?subject=Подтверждение присутствия на свадьбе" class="rsvp-btn">Подтвердить присутствие</a>
+            <p style="margin-top: 30px; font-size: 1rem;">Или напишите нам в WhatsApp: +7 (999) 123-45-67</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>С нетерпением ждем этого дня!</h3>
+                <p>Для нас большая честь разделить этот особенный день с вами, наши дорогие друзья и родные.</p>
+                <p>С любовью, <span class="heart">♥</span> Светлана и Игорь <span class="heart">♥</span></p>
+                <div class="copyright">
+                    © Свадьба Светланы и Игоря | 10 июля 2026 года
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown timer
+        function updateCountdown() {
+            const weddingDate = new Date('July 10, 2026 15:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = weddingDate - now;
+            
+            if (timeLeft > 0) {
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            } else {
+                document.querySelector('.countdown-container').innerHTML = 
+                    '<h3 style="font-size: 2rem; color: #5d4037;">Свадьба состоялась! Спасибо, что были с нами!</h3>';
+            }
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
