@@ -1,2 +1,1419 @@
-<input type="hidden" name="_subject" value="Новое подтверждение на свадьбу от %name%">
-<input type="hidden" name="_language" value="ru">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игорь и Светлана | Свадьба 10 июля 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS RESET & GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #f8f4f0; /* Кремовый */
+            --secondary-color: #e8d8c9; /* Пыльно-розовый/бежевый */
+            --accent-color: #c0a97a; /* Приглушенный золотой */
+            --text-color: #5a4d41; /* Теплый коричневый */
+            --light-text: #8a7a69;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background-color: var(--primary-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            position: relative;
+            letter-spacing: 1px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background-color: #b09865;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            padding: 5px 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-color);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Параллакс-эффект */
+            z-index: -1;
+        }
+        
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            z-index: 1;
+            padding: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            letter-spacing: 3px;
+        }
+        
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+        
+        .wedding-date {
+            font-size: 3.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            margin: 40px 0;
+            letter-spacing: 5px;
+            color: var(--white);
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* ===== OUR STORY SECTION ===== */
+        .our-story {
+            background-color: var(--white);
+        }
+        
+        .story-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .story-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .story-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+        
+        .story-images {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .story-img {
+            flex: 1;
+            height: 300px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .story-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .story-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* ===== DETAILS SECTION ===== */
+        .details {
+            background-color: var(--primary-color);
+        }
+        
+        .details-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .detail-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .detail-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .detail-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .detail-card p {
+            color: var(--light-text);
+            margin-bottom: 10px;
+        }
+        
+        .detail-card .time {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .address-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .address-link:hover {
+            color: #b09865;
+            border-bottom: 1px solid #b09865;
+        }
+        
+        /* ===== TIMELINE SECTION ===== */
+        .timeline {
+            background-color: var(--white);
+        }
+        
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background-color: var(--accent-color);
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-end;
+            padding-right: 50px;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-left: 50px;
+        }
+        
+        .timeline-content {
+            background-color: var(--primary-color);
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -60px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -60px;
+        }
+        
+        .timeline-time {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-event {
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+        
+        /* ===== RSVP SECTION ===== */
+        .rsvp {
+            background-color: var(--primary-color);
+        }
+        
+        .rsvp-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--light-text);
+            margin-bottom: 40px;
+        }
+        
+        .rsvp-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(192, 169, 122, 0.2);
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .radio-option input {
+            margin-right: 5px;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+        
+        /* ===== INFO SECTION ===== */
+        .info {
+            background-color: var(--white);
+        }
+        
+        .info-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .info-card {
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            background-color: var(--primary-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-card h3 i {
+            font-size: 1.3rem;
+        }
+        
+        .info-card p {
+            margin-bottom: 15px;
+            color: var(--light-text);
+        }
+        
+        .contact-item {
+            margin-bottom: 10px;
+        }
+        
+        /* ===== MAP SECTION ===== */
+        .map-section {
+            padding: 0;
+            height: 500px;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* ===== GALLERY SECTION ===== */
+        .gallery {
+            background-color: var(--primary-color);
+        }
+        
+        .slider-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 500px;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.7);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+        }
+        
+        .slider-btn:hover {
+            background-color: var(--white);
+        }
+        
+        .prev-btn {
+            left: 20px;
+        }
+        
+        .next-btn {
+            right: 20px;
+        }
+        
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .dot.active {
+            background-color: var(--accent-color);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-love {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--white);
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .countdown {
+            margin: 40px 0;
+        }
+        
+        .countdown-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            min-width: 80px;
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+        
+        .hashtag {
+            font-size: 1.5rem;
+            margin: 30px 0;
+            color: var(--accent-color);
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Success Message Styles */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .form-success i {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .form-success h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .form-success p {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-bottom: 25px;
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            
+            .wedding-date {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+            
+            .story-images {
+                flex-direction: column;
+            }
+            
+            .story-img {
+                height: 250px;
+            }
+            
+            .timeline-container::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                justify-content: flex-start;
+                padding-left: 80px;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(odd) {
+                justify-content: flex-start;
+                padding-right: 0;
+                padding-left: 80px;
+            }
+            
+            .timeline-content::before {
+                left: -50px !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .wedding-date {
+                font-size: 2.2rem;
+                letter-spacing: 3px;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .rsvp-form {
+                padding: 30px 20px;
+            }
+            
+            .slide {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .wedding-date {
+                font-size: 1.8rem;
+            }
+            
+            .detail-card, .info-card {
+                min-width: 100%;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                padding: 10px;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Игорь & Светлана</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Главная</a></li>
+                <li><a href="#story">Наша история</a></li>
+                <li><a href="#details">Детали</a></li>
+                <li><a href="#timeline">Расписание</a></li>
+                <li><a href="#rsvp">RSVP</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Игорь & Светлана</h1>
+            <p>Приглашают вас разделить с нами радость самого важного дня в нашей жизни</p>
+            <div class="wedding-date">10 ИЮЛЯ 2026</div>
+            <a href="#rsvp" class="btn">Подтвердить участие</a>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story" id="story">
+        <div class="container">
+            <h2 class="section-title">Наша история</h2>
+            <div class="story-content">
+                <div class="story-text">
+                    <p>Мы встретились совершенно случайно пять лет назад в маленьком кафе на старой московской улице. Дождь заставил нас обоих искать укрытие под одним козырьком, а затем и за одним столиком. С того дня дождь стал для нас символом удачи.</p>
+                    <p>За эти годы мы прошли вместе через многое: путешествия в далекие страны, поддержку друг друга в трудные моменты и, конечно, бесчисленные часы смеха и счастья. Мы выросли вместе и поняли, что хотим идти по жизни рука об руку всегда.</p>
+                    <p>Теперь мы готовы сделать самый важный шаг и приглашаем вас стать свидетелями нашего счастья в этот особенный день.</p>
+                </div>
+                <div class="story-images">
+                    <div class="story-img">
+                        <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Игорь и Светлана фото 1">
+                    </div>
+                    <div class="story-img">
+                        <img src="https://images.unsplash.com/photo-1544717305-99670f9c28f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Игорь и Светлана фото 2">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details Section -->
+    <section class="details" id="details">
+        <div class="container">
+            <h2 class="section-title">Детали свадебного дня</h2>
+            <div class="details-cards">
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Церемония</h3>
+                    <div class="time">16:00</div>
+                    <p>Ресторан «Белый сад»</p>
+                    <a href="#map" class="address-link">г. Москва, ул. Садовая, д. 10</a>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h3>Банкет</h3>
+                    <div class="time">17:30</div>
+                    <p>Банкетный зал «Летняя терраса»</p>
+                    <p>Там же, после церемонии</p>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Дресс-код</h3>
+                    <p>Вечерние наряды</p>
+                    <p>в пастельной и светлой палитре</p>
+                    <p>Мы будем благодарны, если вы поддержите цветовую гамму нашего праздника</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline" id="timeline">
+        <div class="container">
+            <h2 class="section-title">Расписание дня</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-time">15:30</div>
+                        <div class="timeline-event">Сбор гостей, фуршет</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-time">16:00</div>
+                        <div class="timeline-event">Торжественная церемония</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-time">17:00</div>
+                        <div class="timeline-event">Поздравления, фотосессия</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-time">17:30</div>
+                        <div class="timeline-event">Начало банкета</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-time">20:00</div>
+                        <div class="timeline-event">Первый танец молодых</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-time">21:30</div>
+                        <div class="timeline-event">Торт и сладкий стол</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-time">22:30</div>
+                        <div class="timeline-event">Вечеринка и танцы до утра</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section class="rsvp" id="rsvp">
+        <div class="container">
+            <h2 class="section-title">Будем рады видеть вас!</h2>
+            <p class="rsvp-subtitle">Пожалуйста, подтвердите свое участие до 1 июня 2026</p>
+            
+            <!-- Форма RSVP -->
+            <form class="rsvp-form" id="rsvpForm" action="https://formspree.io/f/xvzkznpd" method="POST">
+                <!-- Поле для имени -->
+                <input type="hidden" name="_subject" value="Новое подтверждение на свадьбу от %name%">
+                <input type="hidden" name="_language" value="ru">
+                
+                <div class="form-group">
+                    <label for="name">ФИО *</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guests">Количество гостей *</label>
+                    <select id="guests" name="guests" class="form-control" required>
+                        <option value="" disabled selected>Выберите количество</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3+">3 и более</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Вы сможете присутствовать? *</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="attend-yes" name="attendance" value="Да, буду присутствовать" required>
+                            <label for="attend-yes">Да, с радостью буду</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="attend-no" name="attendance" value="Нет, не смогу присутствовать" required>
+                            <label for="attend-no">К сожалению, не смогу</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Пожелания или диетические предпочтения</label>
+                    <textarea id="message" name="message" class="form-control" placeholder="Если у вас есть особые пожелания или диетические ограничения, пожалуйста, сообщите нам"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact">Email или телефон для связи *</label>
+                    <input type="text" id="contact" name="contact" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn submit-btn">Отправить ответ</button>
+            </form>
+            
+            <!-- Сообщение об успешной отправке (будет показано после отправки) -->
+            <div class="form-success" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <h3>Спасибо за ваш ответ!</h3>
+                <p>Мы получили ваше подтверждение участия в нашей свадьбе.</p>
+                <p>Ждем вас <strong>10 июля 2026 года</strong>!</p>
+                <a href="#hero" class="btn">Вернуться на главную</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info" id="info">
+        <div class="container">
+            <h2 class="section-title">В помощь гостям</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3><i class="fas fa-user-friends"></i> Контакты свидетелей</h3>
+                    <div class="contact-item">
+                        <p><strong>Со стороны жениха:</strong></p>
+                        <p>Александр (брат Игоря)</p>
+                        <p>+7 (999) 123-45-67</p>
+                    </div>
+                    <div class="contact-item">
+                        <p><strong>Со стороны невесты:</strong></p>
+                        <p>Анна (сестра Светланы)</p>
+                        <p>+7 (999) 765-43-21</p>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-car"></i> Трансфер</h3>
+                    <p>Для вашего удобства будет организован трансфер от станции метро "Садовая" до ресторана.</p>
+                    <p>Трансфер будет отправляться в <strong>15:00</strong> и <strong>15:20</strong>.</p>
+                    <p>После праздника трансферы будут отправляться от ресторана по мере необходимости.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-gift"></i> Подарки</h3>
+                    <p>Ваше присутствие — лучший подарок! Но если вы хотите сделать нам сюрприз, мы будем благодарны за конверт на наши общие мечты.</p>
+                    <p>Мы мечтаем о путешествии в Японию после свадьбы, и ваша помощь в осуществлении этой мечты станет для нас самым ценным подарком.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <iframe id="map" src="https://yandex.ru/map-widget/v1/?um=constructor%3A65b1a6e8f62f5c0be20e4ee2a3fe7baa9d05779d68365bc5863790895c89c010&amp;source=constructor" frameborder="0"></iframe>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Наши моменты</h2>
+            <div class="slider-container">
+                <div class="slider" id="slider">
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1520854221256-17463ccb8b9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Фото 1">
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1511984804822-e16ba72f5840?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Фото 2">
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Фото 3">
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Фото 4">
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2094&q=80" alt="Фото 5">
+                    </div>
+                </div>
+                <button class="slider-btn prev-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn next-btn" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="slider-dots" id="sliderDots">
+                    <!-- Dots will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h2 class="footer-love">С любовью, Игорь и Светлана</h2>
+                
+                <div class="countdown">
+                    <h3 class="countdown-title">До свадьбы осталось:</h3>
+                    <div class="countdown-container" id="countdown">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days">00</span>
+                            <span class="countdown-label">Дней</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours">00</span>
+                            <span class="countdown-label">Часов</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutes">00</span>
+                            <span class="countdown-label">Минут</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="seconds">00</span>
+                            <span class="countdown-label">Секунд</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hashtag">#ИгорьИСветлана2026</div>
+                
+                <p class="copyright">© 2026. Сайт-приглашение на свадьбу Игоря и Светланы.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== MOBILE MENU TOGGLE =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // ===== HEADER SCROLL EFFECT =====
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // ===== COUNTDOWN TIMER =====
+        function updateCountdown() {
+            const weddingDate = new Date('July 10, 2026 16:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = weddingDate - now;
+            
+            if (timeLeft < 0) {
+                document.getElementById('countdown').innerHTML = '<h3>Свадьба состоялась! Спасибо, что были с нами!</h3>';
+                return;
+            }
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // ===== IMAGE SLIDER =====
+        const slider = document.getElementById('slider');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const sliderDots = document.getElementById('sliderDots');
+        
+        let slideIndex = 0;
+        const slideCount = document.querySelectorAll('.slide').length;
+        
+        // Create dots
+        for (let i = 0; i < slideCount; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            sliderDots.appendChild(dot);
+        }
+        
+        function updateSlider() {
+            slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+            
+            // Update active dot
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === slideIndex);
+            });
+        }
+        
+        function nextSlide() {
+            slideIndex = (slideIndex + 1) % slideCount;
+            updateSlider();
+        }
+        
+        function prevSlide() {
+            slideIndex = (slideIndex - 1 + slideCount) % slideCount;
+            updateSlider();
+        }
+        
+        function goToSlide(index) {
+            slideIndex = index;
+            updateSlider();
+        }
+        
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        
+        // Auto slide every 5 seconds
+        setInterval(nextSlide, 5000);
+        
+        // ===== FORM HANDLING =====
+        const rsvpForm = document.getElementById('rsvpForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        // Handle form submission
+        rsvpForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const name = document.getElementById('name').value.trim();
+            const guests = document.getElementById('guests').value;
+            const attendance = document.querySelector('input[name="attendance"]:checked');
+            const contact = document.getElementById('contact').value.trim();
+            
+            if (!name || !guests || !attendance || !contact) {
+                alert('Пожалуйста, заполните все обязательные поля (отмеченные *).');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = rsvpForm.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Отправка...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Prepare form data for Formspree
+                const formData = new FormData(rsvpForm);
+                
+                // Send to Formspree
+                const response = await fetch(rsvpForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    // Success - show success message
+                    rsvpForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    // Error from Formspree
+                    throw new Error('Ошибка отправки формы');
+                }
+            } catch (error) {
+                // Fallback to regular form submission if fetch fails
+                console.log('Using fallback form submission');
+                rsvpForm.submit();
+                
+                // Still show success message
+                rsvpForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } finally {
+                // Reset button state
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // ===== SMOOTH SCROLLING =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ===== INITIALIZE ANIMATIONS ON SCROLL =====
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe sections for animation
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // ===== CHECK FORMSPREE REDIRECT =====
+        // Check if we're coming back from Formspree success page
+        if (window.location.search.includes('success=true')) {
+            rsvpForm.style.display = 'none';
+            successMessage.style.display = 'block';
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
