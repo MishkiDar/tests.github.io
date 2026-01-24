@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Любимым родителям | Юбилей свадьбы</title>
+    <!-- Профессиональные шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== ПРОФЕССИОНАЛЬНЫЙ CSS ===== */
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #b8941f;
+            --cream: #f8f5f0;
+            --warm-gray: #8b8378;
+            --dark-gray: #5a534a;
+            --light-pink: #f9ecec;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-gray);
+            background-color: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== ШАПКА ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2)), 
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            font-family: 'Lora', serif;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .anniversary-number {
+            font-size: 6rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin: 30px 0;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .anniversary-number::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .anniversary-text {
+            font-size: 1.4rem;
+            margin-top: 40px;
+            font-weight: 300;
+        }
+        
+        /* ===== СЕКЦИЯ С ПОЗДРАВЛЕНИЕМ ===== */
+        .congratulations {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .congrats-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .congrats-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .congrats-text p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--warm-gray);
+        }
+        
+        .signature {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-top: 30px;
+            text-align: right;
+        }
+        
+        .parents-photo {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .parents-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .parents-photo:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* ===== ГАЛЕРЕЯ ===== */
+        .gallery {
+            padding: 100px 0;
+            background: var(--cream);
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 320px;
+            position: relative;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* ===== ИСТОРИЯ ЛЮБВИ ===== */
+        .love-story {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .timeline {
+            max-width: 900px;
+            margin: 60px auto 0;
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: var(--gold);
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-end;
+            padding-right: 60px;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-left: 60px;
+        }
+        
+        .timeline-content {
+            background: var(--cream);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -70px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -70px;
+        }
+        
+        .timeline-year {
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        /* ===== ПОЖЕЛАНИЯ ===== */
+        .wishes {
+            padding: 100px 0;
+            background: var(--cream);
+        }
+        
+        .wishes-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        
+        .wish-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--gold);
+        }
+        
+        .wish-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .wish-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .wish-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* ===== ФИНАЛЬНОЕ ПОСЛАНИЕ ===== */
+        .final-message {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #5a534a 0%, #8b8378 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .final-message h2 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+        
+        .final-message p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .family-signature {
+            font-family: 'Lora', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-top: 50px;
+        }
+        
+        /* ===== ПОДВАЛ ===== */
+        .footer {
+            background: var(--dark-gray);
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-love {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--gold);
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* ===== КНОПКИ ===== */
+        .btn {
+            display: inline-block;
+            background: var(--gold);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background: var(--dark-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* ===== КНОПКА МУЗЫКИ ===== */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+        
+        .music-btn:hover {
+            background: var(--dark-gold);
+            transform: scale(1.1);
+        }
+        
+        .music-btn.playing {
+            animation: pulse 2s infinite;
+        }
+        
+        .music-btn i {
+            transition: var(--transition);
+        }
+        
+        /* ===== УВЕДОМЛЕНИЕ О МУЗЫКЕ ===== */
+        .music-notification {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            display: none;
+            max-width: 250px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .music-notification.show {
+            display: block;
+        }
+        
+        .music-notification p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .close-notification {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--warm-gray);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        /* ===== АНИМАЦИИ ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .anniversary-number {
+                font-size: 4.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                justify-content: flex-start;
+                padding-left: 80px;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(odd) {
+                justify-content: flex-start;
+                padding-right: 0;
+                padding-left: 80px;
+            }
+            
+            .timeline-content::before {
+                left: -60px !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .anniversary-number {
+                font-size: 3.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .parents-photo {
+                height: 400px;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .music-btn {
+                bottom: 70px;
+                right: 15px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .music-notification {
+                bottom: 130px;
+                right: 15px;
+                max-width: 200px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .anniversary-number {
+                font-size: 2.8rem;
+            }
+            
+            .congrats-content, .wishes-container {
+                flex-direction: column;
+            }
+            
+            .wish-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Нашим Героям</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Главная</a></li>
+                <li><a href="#congratulations">Поздравление</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#story">История</a></li>
+                <li><a href="#wishes">Пожелания</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Дорогие мама и папа!</h1>
+                <p class="hero-subtitle">От всего сердца поздравляем вас с вашей годовщиной свадьбы</p>
+                <div class="anniversary-number">25</div>
+                <p class="anniversary-text">лет вместе — это целая история любви, верности и семейного счастья</p>
+                <a href="#congratulations" class="btn">Читать поздравление</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Поздравление -->
+    <section class="congratulations" id="congratulations">
+        <div class="container">
+            <h2 class="section-title">С Юбилеем свадьбы!</h2>
+            <div class="congrats-content">
+                <div class="congrats-text">
+                    <p>Дорогие наши родители! Сегодня особенный день — 25 лет назад вы связали свои судьбы и начали писать историю нашей семьи. Серебряная свадьба — это не просто круглая дата, это символ прочности вашего союза, проверенного временем.</p>
+                    <p>Вы прошли через многое вместе: радости и трудности, взлеты и падения. Но ваша любовь только крепла с каждым годом. Вы стали для нас примером настоящей семьи, где царят уважение, поддержка и нежность.</p>
+                    <p>Мы, ваши дети, бесконечно благодарны вам за теплый дом, за мудрые советы, за бесконечную любовь и заботу. Вы научили нас самому главному — как любить, прощать и быть семьей.</p>
+                    <p class="signature">С любовью и бесконечной благодарностью,<br>Ваши дети</p>
+                </div>
+                <div class="parents-photo">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80" alt="Родители">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Наша семейная история</h2>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" alt="Молодожены">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1529254479751-fbacb4c7a587?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Семейный отдых">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80" alt="Праздники">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1964&q=80" alt="Путешествия">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80" alt="Любовь">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1529254479751-fbacb4c7a587?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Семья">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- История любви -->
+    <section class="love-story" id="story">
+        <div class="container">
+            <h2 class="section-title">История вашей любви</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1999</div>
+                        <h3>День встречи</h3>
+                        <p>Вы встретились на выпускном вечере. Папа пригласил маму на танец, и с этого момента началась ваша история.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2001</div>
+                        <h3>Свадьба</h3>
+                        <p>Торжественная церемония в родном городе. Вы поклялись быть вместе в горе и радости.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2003</div>
+                        <h3>Рождение первого ребенка</h3>
+                        <p>На свет появился ваш первенец. Вы стали настоящей семьей.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2007</div>
+                        <h3>Переезд в новый дом</h3>
+                        <p>Вы купили свою первую квартиру, где создали уютное гнездышко для растущей семьи.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2015</div>
+                        <h3>Серебряная годовщина</h3>
+                        <p>15 лет вместе! Вы отметили этот день в кругу самых близких людей.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <h3>25 лет вместе!</h3>
+                        <p>Серебряная свадьба! 25 лет взаимопонимания, поддержки и бесконечной любви.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Пожелания -->
+    <section class="wishes" id="wishes">
+        <div class="container">
+            <h2 class="section-title">Наши пожелания</h2>
+            <div class="wishes-container">
+                <div class="wish-card">
+                    <div class="wish-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Любви</h3>
+                    <p>Пусть ваши чувства с каждым годом становятся только крепче и нежнее.</p>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-icon">
+                        <i class="fas fa-laugh-beam"></i>
+                    </div>
+                    <h3>Здоровья</h3>
+                    <p>Крепкого здоровья, бодрости духа и энергии для новых свершений.</p>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Уюта</h3>
+                    <p>Пусть ваш дом всегда будет полон тепла, смеха и счастья.</p>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Путешествий</h3>
+                    <p>Новых совместных путешествий и незабываемых впечатлений.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Финальное послание -->
+    <section class="final-message">
+        <div class="container">
+            <h2>Спасибо, что вы у нас есть!</h2>
+            <p>Вы — наша опора, наше вдохновение и наш самый главный пример в жизни. Мы гордимся вами и бесконечно любим!</p>
+            <p>Пусть ваша любовь продолжает сиять также ярко, как и 25 лет назад. Вместе — навсегда!</p>
+            <div class="family-signature">Ваши любящие дети</div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-love">С любовью и благодарностью</div>
+                <p>Этот сайт создан с любовью специально для вас, дорогие родители!</p>
+                <p>25 лет вашего счастливого брака — это самый ценный подарок для нас.</p>
+                <div class="copyright">© 2024. Сайт-подарок на серебряную свадьбу. Создано с ❤️</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка музыки -->
+    <button class="music-btn" id="musicBtn" title="Включить/выключить музыку">
+        <i class="fas fa-music"></i>
+    </button>
+
+    <!-- Уведомление о музыке -->
+    <div class="music-notification" id="musicNotification">
+        <button class="close-notification" id="closeNotification">×</button>
+        <p><strong>Фоновая музыка включена</strong><br>Мелодия будет продолжать играть, пока вы просматриваете сайт</p>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== МУЗЫКАЛЬНЫЙ ПЛЕЙЕР =====
+        class MusicPlayer {
+            constructor() {
+                this.audio = null;
+                this.isPlaying = false;
+                this.userPreference = localStorage.getItem('musicPreference');
+                this.btn = document.getElementById('musicBtn');
+                this.notification = document.getElementById('musicNotification');
+                
+                this.init();
+            }
+            
+            init() {
+                // Создаем аудио элемент
+                this.audio = new Audio();
+                
+                // Пробуем несколько источников музыки (по приоритету)
+                const musicSources = [
+                    'romantic-music.mp3',                    // 1. Ваш файл в корне сайта
+                    'music/romantic-music.mp3',             // 2. В папке music
+                    'assets/music/romantic-music.mp3',      // 3. В папке assets/music
+                    'https://assets.mixkit.co/music/preview/mixkit-romantic-sunset-687.mp3', // 4. Запасной источник
+                    'https://assets.mixkit.co/music/preview/mixkit-wedding-day-687.mp3'      // 5. Еще один запасной
+                ];
+                
+                // Находим первый рабочий источник
+                this.findWorkingSource(musicSources);
+                
+                // Настройки аудио
+                this.audio.loop = true;
+                this.audio.volume = 0.5;
+                
+                // Обработчики событий
+                this.audio.addEventListener('canplaythrough', () => {
+                    console.log('Музыка готова к воспроизведению');
+                });
+                
+                this.audio.addEventListener('error', (e) => {
+                    console.log('Ошибка загрузки музыки:', e);
+                    this.showErrorNotification();
+                });
+                
+                // Кнопка управления
+                this.btn.addEventListener('click', () => this.toggleMusic());
+                
+                // Кнопка закрытия уведомления
+                document.getElementById('closeNotification').addEventListener('click', () => {
+                    this.hideNotification();
+                });
+                
+                // Автовоспроизведение по предпочтению пользователя
+                setTimeout(() => {
+                    if (this.userPreference === 'enabled') {
+                        this.playMusic();
+                    }
+                }, 1000);
+                
+                // Сохраняем состояние при разгрузке страницы
+                window.addEventListener('beforeunload', () => {
+                    if (this.isPlaying) {
+                        localStorage.setItem('musicPreference', 'enabled');
+                    } else {
+                        localStorage.setItem('musicPreference', 'disabled');
+                    }
+                });
+            }
+            
+            findWorkingSource(sources) {
+                // Проверяем каждый источник
+                const checkSource = (index) => {
+                    if (index >= sources.length) {
+                        console.log('Не удалось найти рабочий источник музыки');
+                        return;
+                    }
+                    
+                    const source = sources[index];
+                    const testAudio = new Audio();
+                    testAudio.src = source;
+                    testAudio.load();
+                    
+                    testAudio.addEventListener('canplaythrough', () => {
+                        console.log(`Найден рабочий источник: ${source}`);
+                        this.audio.src = source;
+                        testAudio.remove();
+                    });
+                    
+                    testAudio.addEventListener('error', () => {
+                        console.log(`Источник не работает: ${source}`);
+                        testAudio.remove();
+                        checkSource(index + 1);
+                    });
+                };
+                
+                checkSource(0);
+            }
+            
+            toggleMusic() {
+                if (this.isPlaying) {
+                    this.pauseMusic();
+                } else {
+                    this.playMusic();
+                }
+            }
+            
+            playMusic() {
+                if (!this.audio.src) {
+                    this.showErrorNotification();
+                    return;
+                }
+                
+                this.audio.play().then(() => {
+                    this.isPlaying = true;
+                    this.btn.classList.add('playing');
+                    this.btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    this.showNotification();
+                    localStorage.setItem('musicPreference', 'enabled');
+                    
+                    // Запускаем конфетти при первом включении музыки
+                    if (!this.hasPlayedConfetti) {
+                        this.createConfetti();
+                        this.hasPlayedConfetti = true;
+                    }
+                }).catch(error => {
+                    console.log('Ошибка воспроизведения:', error);
+                    this.showErrorNotification('Для включения музыки нажмите на кнопку');
+                });
+            }
+            
+            pauseMusic() {
+                this.audio.pause();
+                this.isPlaying = false;
+                this.btn.classList.remove('playing');
+                this.btn.innerHTML = '<i class="fas fa-music"></i>';
+                localStorage.setItem('musicPreference', 'disabled');
+                this.hideNotification();
+            }
+            
+            showNotification() {
+                this.notification.classList.add('show');
+                // Автоматически скрываем через 5 секунд
+                setTimeout(() => {
+                    this.hideNotification();
+                }, 5000);
+            }
+            
+            hideNotification() {
+                this.notification.classList.remove('show');
+            }
+            
+            showErrorNotification(message = 'Не удалось загрузить музыку') {
+                this.notification.innerHTML = `
+                    <button class="close-notification">×</button>
+                    <p><strong>${message}</strong><br>Проверьте подключение к интернету</p>
+                `;
+                this.notification.classList.add('show');
+                
+                // Обновляем обработчик закрытия
+                this.notification.querySelector('.close-notification').addEventListener('click', () => {
+                    this.hideNotification();
+                });
+            }
+            
+            createConfetti() {
+                // Создаем конфетти
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.innerHTML = '❤️🎉';
+                        confetti.style.position = 'fixed';
+                        confetti.style.fontSize = Math.random() * 20 + 20 + 'px';
+                        confetti.style.left = Math.random() * 100 + 'vw';
+                        confetti.style.top = '-50px';
+                        confetti.style.zIndex = '9999';
+                        confetti.style.opacity = '0.9';
+                        confetti.style.pointerEvents = 'none';
+                        confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                        document.body.appendChild(confetti);
+                        
+                        // Удаляем через 5 секунд
+                        setTimeout(() => confetti.remove(), 5000);
+                    }, i * 100);
+                }
+            }
+        }
+        
+        // ===== ИНИЦИАЛИЗАЦИЯ =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Инициализируем музыкальный плеер
+            const musicPlayer = new MusicPlayer();
+            
+            // Плавная прокрутка
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Анимация появления при скролле
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => observer.observe(el));
+            
+            // Эффект для шапки при скролле
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.padding = '10px 0';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.padding = '15px 0';
+                }
+            });
+            
+            // Информация для пользователя
+            console.log('💝 Сайт-подарок загружен!');
+            console.log('🎵 Музыка сохраняется между посещениями');
+            console.log('📁 Чтобы добавить свою музыку:');
+            console.log('1. Положите MP3 файл в корень сайта');
+            console.log('2. Назовите его "romantic-music.mp3"');
+            console.log('3. Или измените ссылку в коде (строка ~735)');
+        });
+        
+        // Стили для конфетти
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes pulse {
+                0% {
+                    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+                }
+                70% {
+                    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+                }
+                100% {
+                    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
